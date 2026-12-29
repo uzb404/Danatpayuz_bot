@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#090711"><title>DONATPAY</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#090711;--p:#151322;--line:#ffffff12;--purple:#9565f5;--text:#f7f5ff;--muted:#9992aa}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#542c8044,transparent 40%),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit;border:0}.app{max-width:1000px;margin:auto;padding:15px 15px 105px}header{height:58px;display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:2px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#b18aff,#702de2);display:grid;place-items:center;box-shadow:0 5px 25px #8b5cf655}.logo svg{width:22px}.profile-chip{display:flex;align-items:center;gap:9px;background:var(--p);border:1px solid var(--line);padding:5px 12px 5px 5px;border-radius:15px;font-size:12px}.avatar{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#8054e8,#d946ef);display:grid;place-items:center;font-weight:900}.hero{position:relative;overflow:hidden;border-radius:26px;padding:27px 22px;min-height:245px;background:linear-gradient(115deg,#281546,#171126 65%,#10101d);border:1px solid #b18aff25}.hero:after{content:"";position:absolute;width:260px;height:260px;right:-90px;top:-100px;border-radius:50%;background:radial-gradient(circle,#a46aff66,transparent 70%)}.hero-content{position:relative;z-index:2;max-width:540px}.eyebrow{font-size:10px;color:#c7aaff;letter-spacing:2px;font-weight:800}h1{font-size:clamp(30px,7vw,46px);line-height:1.08;letter-spacing:-1.5px;margin:17px 0 12px}.gradient{background:linear-gradient(90deg,#fff,#c8a8ff,#eea1ed);background-clip:text;color:transparent}.hero p{color:#bbb2ce;font-size:13px;line-height:1.6;max-width:390px}.hero-art{position:absolute;right:5px;bottom:0;width:38%;max-width:300px}.primary{background:linear-gradient(100deg,#8054e8,#b34de1);padding:14px 19px;border-radius:13px;font-weight:800;font-size:12px;box-shadow:0 8px 25px #8b5cf644}.secondary{background:#ffffff0b;border:1px solid var(--line);padding:12px 16px;border-radius:13px;font-size:12px;font-weight:700}.section-head{display:flex;align-items:center;justify-content:space-between;margin:27px 2px 15px}.section-head h2{font-size:18px;margin:0}.section-head p{font-size:11px;color:var(--muted);margin:5px 0}.link{background:none;color:#c8aaff;font-weight:800;font-size:11px}.page{display:none}.page.active{display:block;animation:fade .22s}@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}.games{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.game{overflow:hidden;text-align:left;padding:0;background:var(--p);border:1px solid var(--line);border-radius:18px}.game img{width:100%;height:110px;object-fit:cover;display:block}.game-info{padding:12px}.game-info strong{font-size:13px}.game-info small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.search{width:100%;height:45px;background:var(--p);border:1px solid var(--line);border-radius:13px;padding:0 14px;color:white;outline:none;margin:8px 0 12px}.filters{display:flex;gap:7px;overflow:auto;padding-bottom:10px;scrollbar-width:none}.filter{white-space:nowrap;background:var(--p);border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:#aaa2bb;font-size:10px}.filter.active{background:#8b5cf633;color:#e5d8ff;border-color:#8b5cf6}.products{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.product{overflow:hidden;border-radius:17px;background:var(--p);border:1px solid var(--line)}.product img{width:100%;height:105px;object-fit:cover;display:block}.product-body{padding:12px}.product-game{font-size:9px;color:#c5a8ff;letter-spacing:1px;text-transform:uppercase;font-weight:800}.product-title{font-weight:800;font-size:13px;margin:6px 0}.price{font-weight:900;font-size:14px}.note{font-size:9px;color:var(--muted);margin-top:4px}.actions{display:flex;gap:6px;margin-top:12px}.actions button{flex:1;border-radius:10px;padding:10px 5px;font-size:10px;font-weight:800}.add{background:#ffffff0d;border:1px solid var(--line)}.buy{background:linear-gradient(100deg,#8054e8,#b34de1)}.panel{background:var(--p);border:1px solid var(--line);border-radius:18px;padding:16px;margin:13px 0}.detail-image{height:150px;border-radius:14px;overflow:hidden;margin-bottom:15px}.detail-image img{width:100%;height:100%;object-fit:cover}.field{margin:15px 0}.field label{display:block;font-size:11px;color:#b9b0ca;margin-bottom:8px}.field input{width:100%;height:46px;border-radius:12px;background:#0d0b16;border:1px solid var(--line);padding:0 13px;color:white;outline:none}.detail-price{font-size:24px;font-weight:900;margin:8px 0 15px}.notice{padding:12px;border-radius:12px;background:#8b5cf61a;color:#c9b8f5;font-size:10px;line-height:1.6}.wide{width:100%}.empty{text-align:center;color:var(--muted);padding:30px 12px;font-size:12px}.line{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.line img{width:48px;height:44px;object-fit:cover;border-radius:10px}.line-main{flex:1;font-size:12px;font-weight:800}.line-main small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.status{display:inline-block;margin-top:5px;padding:5px 8px;background:#8b5cf622;color:#d0baff;border-radius:7px;font-size:9px}.bottom-nav{position:fixed;z-index:10;bottom:12px;left:50%;transform:translateX(-50%);width:min(550px,calc(100% - 22px));display:grid;grid-template-columns:repeat(5,1fr);background:#191626ee;backdrop-filter:blur(20px);border:1px solid var(--line);border-radius:20px;padding:8px}.nav{display:flex;flex-direction:column;align-items:center;gap:5px;background:none;color:#817a91;font-size:9px;font-weight:700;padding:6px 0}.nav svg{width:19px;height:19px}.nav.active{color:#d5baff}.toast{position:fixed;z-index:20;bottom:90px;left:50%;transform:translate(-50%,15px);background:#29213d;border:1px solid #ffffff20;padding:12px 16px;border-radius:12px;font-size:11px;opacity:0;transition:.2s;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}@media(min-width:700px){.games{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(3,1fr)}.game img{height:145px}.product img{height:130px}}
+
+/* DONATPAY: compact game-specific catalog */
+.game-banner{display:flex;align-items:center;gap:15px;padding:13px;margin:12px 0 15px;background:linear-gradient(110deg,#281943,#171322);border:1px solid #a77aff35;border-radius:17px}
+.game-banner img{width:66px;height:66px;object-fit:cover;border-radius:13px}
+.game-banner strong{font-size:17px}.game-banner small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.products{display:flex!important;flex-direction:column;gap:9px}
+.product{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:11px;padding:10px;border-radius:14px;min-width:0}
+.product-icon{width:46px;height:46px;border-radius:12px;background:linear-gradient(145deg,#7546c8,#291b45);display:grid;place-items:center;font-size:13px;font-weight:900;color:#fff;border:1px solid #b18aff35}
+.product-main{min-width:0}.product-title{font-size:12px;margin:4px 0;line-height:1.35}.product-game{font-size:8px}
+.product-price{font-weight:900;font-size:13px}.product .note{font-size:8px;margin-top:3px}
+.product .actions{margin:0;display:flex;flex-direction:column;gap:5px;min-width:76px}
+.product .actions button{padding:9px 8px;font-size:9px;border-radius:9px}
+@media(max-width:380px){.product{grid-template-columns:40px minmax(0,1fr) auto;gap:8px;padding:8px}.product-icon{width:39px;height:39px}.product .actions{min-width:65px}.product .actions button{font-size:8px;padding:8px 5px}}
+
+
+/* DONATPAY HOME DONATION ROWS */
+.home-donations-head{margin-top:25px}
+.donation-group{margin:18px 0 22px}
+.donation-group-title{font-size:14px;font-weight:900;margin:0 0 11px}
+.donation-track{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 12px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.donation-card{flex:0 0 154px;min-width:154px;text-align:left;background:linear-gradient(145deg,#1d1830,#11101b);border:1px solid #ffffff16;border-radius:15px;padding:12px;color:var(--text);scroll-snap-align:start}
+.donation-card:active{transform:scale(.98)}
+.donation-card .dc-game{font-size:9px;color:#b99aff;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.donation-card .dc-title{font-size:12px;font-weight:900;line-height:1.35;min-height:34px;margin:8px 0}
+.donation-card .dc-price{font-size:13px;font-weight:900;color:#d8c3ff}
+.donation-card .dc-action{display:block;margin-top:10px;text-align:center;border-radius:9px;padding:8px;background:linear-gradient(100deg,#8054e8,#b34de1);font-size:10px;font-weight:900}
+
+
+/* DONATPAY COMPACT BRAND V2 */
+header{height:48px;margin-bottom:13px}
+.brand{font-size:14px;letter-spacing:1.4px;gap:8px}
+.logo{width:32px;height:32px;border-radius:10px;box-shadow:0 3px 17px #8b5cf655}
+.logo svg{width:19px}
+.profile-chip{font-size:10px;gap:7px;padding:4px 9px 4px 4px}
+.avatar{width:29px;height:29px;border-radius:9px;font-size:12px}
+.hero{min-height:205px;padding:22px 18px;border-radius:21px}
+.eyebrow{font-size:9px;letter-spacing:1.5px}
+h1{font-size:clamp(25px,6vw,36px);margin:13px 0 9px}
+.hero p{font-size:12px;line-height:1.5}
+.primary{font-size:11px;padding:10px 15px}
+.section-head h2{font-size:16px}
+.section-head p{font-size:10px}
+.section-head .link{font-size:10px}
+.game-info strong{font-size:11px}
+.game-info small{font-size:9px}
+.donation-group-title{font-size:12px}
+.donation-card{font-size:11px}
+.dc-game{font-size:9px}
+.dc-title{font-size:11px}
+.dc-price{font-size:12px}
+.dc-action{font-size:9px}
+.bottom-nav .nav{font-size:9px}
+.bottom-nav svg{width:19px;height:19px}
+
+/* DONATPAY ICONIC PREMIUM UI */
+.product{padding:11px;gap:10px;border-radius:15px}
+.product-icon{width:42px;height:42px;min-width:42px;border-radius:12px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(145deg,#39245d,#171326);box-shadow:inset 0 0 14px #a879ff20}
+.product-main{min-width:0}
+.product-game{display:flex;align-items:center;gap:5px;font-size:9px;letter-spacing:.35px}
+.mini-game-logo{width:17px;height:17px;border-radius:5px;overflow:hidden;display:inline-grid;place-items:center;background:#302047;flex-shrink:0}
+.mini-game-logo img,.dc-logo img{width:100%;height:100%;object-fit:cover}
+.product-title{font-size:11px;line-height:1.35;margin:4px 0}
+.product-price{font-size:12px;font-weight:900}
+.actions button{font-size:9px;padding:7px 9px;border-radius:8px}
+.dc-brand{display:flex;align-items:center;gap:6px;margin-bottom:8px;min-width:0}
+.dc-logo{width:23px;height:23px;border-radius:7px;overflow:hidden;display:grid;place-items:center;background:#302047;flex-shrink:0}
+.dc-game{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.dc-brand i{font-size:15px;font-style:normal}
+.dc-title{font-size:11px;min-height:30px;margin:5px 0}
+.dc-price{font-size:12px;font-weight:900}
+.donation-card{flex-basis:145px;min-width:145px;padding:10px;border-radius:13px}
+.donation-group-title{font-size:12px}
+.detail-image{height:105px;border-radius:13px;margin-bottom:10px}
+#detailPanel h2{font-size:17px}
+.detail-price{font-size:17px;font-weight:900}
+
+/* DONATPAY: barcha mahsulot va o'yin logotiplari to'g'ri burchakli */
+.product-icon,
+.mini-game-logo,
+.mini-game-logo img {
+    border-radius: 0 !important;
+}
+</style><link rel="stylesheet" href="/static/theme.css"></head><body><div class="app">
+<header><div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="white"><path d="M13 2 5 13h6l-1 9 9-13h-6z"/></svg></span>DONATPAY</div><div class="profile-chip" onclick="go('profile')"><span class="avatar" id="avatar">D</span><span id="topName">Profil</span></div></header>
+<main>
+<section class="page active" id="home"><div class="hero"><div class="hero-content"><div class="eyebrow">DONATPAY DIGITAL STORE</div><h1>Sevimli o‘yiningizga <span class="gradient">yangi daraja</span> bering.</h1><p>O‘yinlar uchun raqamli mahsulotlarni qulay katalogdan tanlang. Narxlar va buyurtma holati aniq ko‘rsatiladi.</p><button class="primary" onclick="go('catalog')">Katalogni ko‘rish <span aria-hidden="true">→</span></button></div></div><div class="section-head"><div><h2>O‘yinlar</h2><p>Kerakli o‘yinni tanlang</p></div><button class="link" onclick="go('catalog')">Barchasi</button></div><div class="games" id="featured"></div><div class="section-head home-donations-head"><div><h2>Mashhur donatlar</h2><p>Mahsulotni tanlab xaridni boshlang</p></div></div><div id="homeDonations"></div></section>
+<section class="page" id="catalog"><div class="section-head"><div><h2>Mahsulotlar katalogi</h2><p>O‘yin va mahsulot nomi bo‘yicha qidiring</p></div></div><div id="gameBanner" class="game-banner" style="display:none"></div><input class="search" id="search" placeholder="Masalan, PUBG UC..." oninput="renderProducts()" aria-label="Katalogdan qidirish"><div class="filter-caption">O‘yin</div><div class="filters" id="filters" aria-label="O‘yin bo‘yicha filtr"></div><div class="filter-caption">Mahsulot turi</div><div class="filters" id="categoryFilters" aria-label="Mahsulot turi bo‘yicha filtr"></div><div class="products" id="products"></div></section>
+<section class="page" id="detail"><div class="section-head"><h2>Mahsulot tafsilotlari</h2><button class="link" onclick="go('catalog')">← Katalog</button></div><div class="panel" id="detailPanel"></div></section>
+<section class="page" id="cart"><div class="section-head"><div><h2>Savat</h2><p>Xaridingizni tekshiring</p></div><button class="link" onclick="go('catalog')">Xaridni davom ettirish</button></div><div class="panel"><div id="cartItems"></div><div class="cart-total"><b>Jami</b><b id="total">0 UZS</b></div><button class="primary wide" onclick="checkout()">Davom etish</button></div></section>
+<section class="page" id="orders"><div class="section-head"><div><h2>Buyurtmalarim</h2><p>Buyurtma holatini shu yerdan kuzating</p></div><button class="link" onclick="loadOrders()">Yangilash</button></div><div class="panel" id="ordersList">Yuklanmoqda...</div></section>
+<section class="page" id="profile"><div class="section-head"><div><h2>Shaxsiy kabinet</h2><p>Hisobingiz va balansingiz</p></div></div><div class="panel profile-card"><div class="avatar profile-avatar" id="profileAvatar">D</div><div><b id="profileName">Telegram foydalanuvchisi</b><div id="username" class="profile-username">Telegram hisobi</div></div></div><div class="panel"><b class="panel-title">Hisob xavfsizligi</b><p class="panel-copy">Profilingiz Telegram orqali tekshiriladi. Buyurtmalar faqat sizning hisobingizga ko‘rsatiladi.</p><span class="status" id="session">Tekshirilmoqda</span></div><div class="panel"><b class="panel-title">DONATPAY</b><p class="panel-copy">O‘yinlar uchun raqamli mahsulotlarni qulay va tartibli xarid qiling.</p></div></section>
+</main></div>
+<nav class="bottom-nav">
+<button class="nav active" onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10H14v-7h-4v7H3z"/></svg>Bosh sahifa</button>
+<button class="nav" onclick="go('catalog')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Katalog</button>
+<button class="nav" onclick="go('orders')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/></svg>Buyurtmalar</button>
+<button class="nav" onclick="go('profile')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profil</button>
+<button class="nav" onclick="go('cart')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2 12h11l3-9H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>Savat</button></nav><div class="toast" id="toast"></div>
+<script>
+const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();const initData=tg?.initData||"";const headers={"Content-Type":"application/json","X-Telegram-Init-Data":initData};let games=[];const GAME_ART={"PUBG Mobile":"/static/images/pubg-mobile.jpg?v=20261226112537","Free Fire":"/static/images/free-fire.jpg?v=20261226112537","Mobile Legends":"/static/images/mobile-legends.jpg?v=20261226112537","Roblox":"/static/images/roblox.jpg?v=20261226112537","Steam":"/static/images/steam.jpg?v=20261226112537","Telegram":"/static/images/telegram-stars.jpg?v=20261226112537"};
+function art(g){return GAME_ART[g]||""}
+function jsArg(value){return encodeURIComponent(String(value??"")).replace(/'/g,"%27")}
+
+const fallback=[{id:"pubg_uc_60",game:"PUBG Mobile",title:"60 UC",price_uzs:15000,input:"Player ID"},{id:"freefire_100",game:"Free Fire",title:"100 Diamonds",price_uzs:18000,input:"Player ID"},{id:"ml_86",game:"Mobile Legends",title:"86 Diamonds",price_uzs:20000,input:"User ID + Zone ID"},{id:"roblox_topup",game:"Roblox",title:"Robux top-up",price_uzs:50000,input:"Username / product details"},{id:"steam_wallet",game:"Steam",title:"Wallet top-up",price_uzs:100000,input:"Account region"},{id:"telegram_stars",game:"Telegram",title:"Stars",price_uzs:25000,input:"Supported Telegram flow"}];let catalog=[],cart=[],selected=null,selectedGame="Barchasi",selectedCategory="all";const money=n=>new Intl.NumberFormat("uz-UZ").format(Number(n||0))+" UZS";const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function msg(s){let e=document.getElementById("toast");e.textContent=s;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2500)}
+function go(id){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".nav").forEach((x,i)=>x.classList.toggle("active",["home","catalog","orders","profile","cart"][i]===id));if(id==="orders")loadOrders();if(id==="cart")renderCart();if(id==="profile")loadProfile();window.scrollTo(0,0)}
+
+const categoryLabels={all:"Barchasi",uc:"UC",premium:"Premium",currency:"Valyuta",wow:"WOW Coins",other:"Boshqa"};
+const categoryRanks={uc:0,premium:1,currency:2,wow:3,other:4};
+function productCategory(product){
+ const title=(product.title||"").toLowerCase();
+ if(/\buc\b/.test(title))return "uc";
+ if(/\bwow\s*coins?\b/.test(title))return "wow";
+ if(/premium|prime|battle\s*pass|elite\s*pass|strike\s*pass|\bpass\b|membership|weekly card|express supply pass|welkin moon/.test(title))return "premium";
+ if(/diamond|gem|coin|point|credit|robux|star|crystal|token|bond|lattice|shard/.test(title))return "currency";
+ return "other";
+}
+function packageAmount(product){
+ const match=(product.title||"").match(/\d[\d,]*/);
+ return match?Number(match[0].replace(/,/g,"")):Number.MAX_SAFE_INTEGER;
+}
+function sortedProducts(products){
+ return [...products].sort((a,b)=>
+  categoryRanks[productCategory(a)]-categoryRanks[productCategory(b)]||
+  a.game.localeCompare(b.game)||
+  packageAmount(a)-packageAmount(b)||
+  Number(a.price_uzs)-Number(b.price_uzs)||
+  a.title.localeCompare(b.title)
+ );
+}
+
+function renderHomeRows(){
+ const root=document.getElementById("homeDonations");
+ if(!root)return;
+ const groups=new Map();
+ for(const p of sortedProducts(catalog)){
+  const key=productCategory(p);
+  const groupKey=p.game+"::"+key;
+  if(!groups.has(groupKey))groups.set(groupKey,{game:p.game,key,label:categoryLabels[key],rank:categoryRanks[key],items:[]});
+  groups.get(groupKey).items.push(p);
+ }
+ const rows=[...groups.values()].sort((a,b)=>a.rank-b.rank||a.game.localeCompare(b.game));
+ root.innerHTML=rows.map(g=>`
+  <section class="donation-group">
+   <h3 class="donation-group-title">${groupSymbol(g.key)} ${esc(g.game)} · ${esc(g.label)}</h3>
+   <div class="donation-track">
+    ${g.items.slice(0,6).map(p=>`<button class="donation-card" onclick="openProduct(decodeURIComponent('${jsArg(p.id)}'))">
+      <div class="dc-brand"><span class="dc-logo">${productLogo(p)}</span><span class="dc-game">${esc(p.game)}</span><i>${productSymbol(p)}</i></div>
+      <div class="dc-title">${esc(p.title)}</div>
+      <div class="dc-price">${money(p.price_uzs)}</div>
+      <span class="dc-action">Xarid qilish</span>
+     </button>`).join("")}
+   </div>
+   ${g.items.length>6?`<button class="link row-more" onclick="setGame(decodeURIComponent('${jsArg(g.game)}'))">Yana ${g.items.length-6} ta mahsulotni ko‘rish →</button>`:""}
+  </section>`).join("");
+}
+
+function renderFeatured(){document.getElementById("featured").innerHTML=games.map(g=>{const p=catalog.find(x=>x.game===g);return `<button class="game" onclick="setGame(decodeURIComponent('${jsArg(g)}'))"><img src="${esc(p?.logo_url||art(g))}" alt="${esc(g)}" onerror="this.style.display='none'"><div class="game-info"><strong>${esc(g)}</strong><small>Mahsulotlarni ko‘rish</small></div></button>`}).join("")}
+function renderGameBanner(){const el=document.getElementById("gameBanner");if(!el)return;if(selectedGame==="Barchasi"){el.style.display="none";el.innerHTML="";return}const p=catalog.find(x=>x.game===selectedGame);el.style.display="flex";el.innerHTML=`<img src="${esc(p?.logo_url||art(selectedGame))}" alt="${esc(selectedGame)}" onerror="this.style.display='none'" ><div><strong>${esc(selectedGame)}</strong><small>${catalog.filter(x=>x.game===selectedGame).length} ta mahsulot · shu o‘yin bo‘yicha</small></div>`}
+function setGame(g){selectedGame=g;selectedCategory="all";const search=document.getElementById("search");if(search)search.value="";go("catalog");renderFilters();renderCategoryFilters();renderGameBanner();renderProducts()}
+function renderFilters(){document.getElementById("filters").innerHTML=["Barchasi",...games].map(g=>`<button class="filter ${selectedGame===g?"active":""}" onclick="filterGame(decodeURIComponent('${jsArg(g)}'))">${esc(g)}</button>`).join("")}
+function filterGame(g){if(selectedGame!==g)selectedCategory="all";selectedGame=g;renderFilters();renderCategoryFilters();renderGameBanner();renderProducts()}
+function renderCategoryFilters(){
+ const available=new Set(catalog.filter(p=>selectedGame==="Barchasi"||p.game===selectedGame).map(productCategory));
+ const choices=["all",...Object.keys(categoryRanks).filter(category=>available.has(category))];
+ if(!choices.includes(selectedCategory))selectedCategory="all";
+ document.getElementById("categoryFilters").innerHTML=choices.map(category=>`<button class="filter ${selectedCategory===category?"active":""}" onclick="filterCategory('${category}')">${categoryLabels[category]}</button>`).join("");
+}
+function filterCategory(category){selectedCategory=category;renderCategoryFilters();renderProducts()}
+
+function productSymbol(p){
+ const t=(p.title||"").toLowerCase();
+ const svg=(inside,bg="#211d14")=>`<svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#f1d58e"/><stop offset="1" stop-color="#a77927"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="${bg}"/><rect x="3" y="3" width="58" height="58" rx="14" fill="none" stroke="#e6c36d" stroke-opacity=".4"/>${inside}</svg>`;
+ if(/\buc\b/.test(t)) return svg(`<path d="M16 18v19c0 17 32 17 32 0V18" fill="none" stroke="url(#g)" stroke-width="7" stroke-linecap="round"/><text x="32" y="54" text-anchor="middle" font-size="13" font-weight="900" fill="white">UC</text>`);
+ if(/wow\s*coins?/.test(t)) return svg(`<circle cx="32" cy="29" r="20" fill="#e6a92d" stroke="#ffe49a" stroke-width="3"/><circle cx="32" cy="29" r="14" fill="none" stroke="#9a6417" stroke-width="2"/><text x="32" y="35" text-anchor="middle" font-size="19" font-weight="900" fill="#754313">W</text><path d="M17 52h30" stroke="#f7d27b" stroke-width="4" stroke-linecap="round>`);
+ if(/diamond|diamonds|gem|gems/.test(t)) return svg(`<path d="M10 24 22 10h20l12 14-22 31z" fill="#42d9ff" stroke="#c4f7ff" stroke-width="3"/><path d="m10 24 44 0M22 10l10 45 10-45M22 10l-12 14m42 0L42 10" fill="none" stroke="#e8fdff" stroke-width="2"/>`);
+ if(/elite pass|battle pass|strike pass/.test(t)) return svg(`<path d="M17 9h30a5 5 0 0 1 5 5v36l-20-9-20 9V14a5 5 0 0 1 5-5" fill="#8c65dc" stroke="#d7c4ff" stroke-width="3"/><path d="m32 17 4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#ffe69b"/>`);
+ if(/prime|premium|membership/.test(t)) return svg(`<path d="m10 23 13 11 9-19 9 19 13-11-5 27H15z" fill="#f4c65e" stroke="#ffe9a4" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="14" r="4" fill="#fff1b4"/><path d="M17 55h30" stroke="#f4c65e" stroke-width="4" stroke-linecap="round"/>`);
+ if(/coin|token|points|credit/.test(t)) return svg(`<circle cx="32" cy="30" r="20" fill="#e9ae38" stroke="#ffe49a" stroke-width="3"/><circle cx="32" cy="30" r="13" fill="none" stroke="#9b681e" stroke-width="2"/><path d="M32 18v24m-7-17h11a5 5 0 0 1 0 10H27" fill="none" stroke="#fff0b9" stroke-width="3" stroke-linecap="round"/>`);
+ if(/weekly|pack|purchase|material|emblem|level up/.test(t)) return svg(`<path d="M12 20 32 10l20 10v26L32 56 12 46z" fill="#8b5bd1" stroke="#d7bdff" stroke-width="3"/><path d="m12 20 20 11 20-11M32 31v25" fill="none" stroke="#eadcff" stroke-width="3"/><path d="m32 17 3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" fill="#ffe59a"/>`);
+ return svg(`<path d="M14 22 32 12l18 10v22L32 54 14 44z" fill="#8255c6" stroke="#d8c2ff" stroke-width="3"/><path d="m14 22 18 11 18-11M32 33v21" fill="none" stroke="#e8d9ff" stroke-width="3"/><path d="M24 27h16" stroke="white" stroke-width="3" stroke-linecap="round"/>`);
+}
+function productLogo(p){
+ return p.logo_url?`<img src="${esc(p.logo_url)}" alt="${esc(p.game||"O‘yin")}" onerror="this.style.display='none'">`:`<span aria-hidden="true">DP</span>`;
+}
+function groupSymbol(k){
+ return ({uc:"UC",currency:"COIN",premium:"PREM",wow:"WOW",other:"TOP"})[k]||"TOP";
+}
+function renderProducts(){let q=document.getElementById("search").value.toLowerCase();let arr=sortedProducts(catalog.filter(p=>(selectedGame==="Barchasi"||p.game===selectedGame)&&(selectedCategory==="all"||productCategory(p)===selectedCategory)&&(`${p.game} ${p.title}`).toLowerCase().includes(q)));document.getElementById("products").innerHTML=arr.length?arr.map(p=>{const token=productSymbol(p);return `<article class="product"><div class="product-icon">${token}</div><div class="product-main"><div class="product-game"><span class="mini-game-logo">${productLogo(p)}</span>${esc(p.game)}</div><div class="product-title">${esc(p.title)}</div><div class="product-price">${money(p.price_uzs)}</div></div><div class="actions"><button class="add" onclick="addCart(decodeURIComponent('${jsArg(p.id)}'))">Savatga</button><button class="buy" onclick="openProduct(decodeURIComponent('${jsArg(p.id)}'))">Tanlash</button></div></article>`}).join(""):'<div class="empty">Bu qidiruv bo‘yicha mahsulot topilmadi</div>'}
+function addCart(id){let p=catalog.find(x=>x.id===id);if(!p)return;let old=cart.find(x=>x.id===id);old?old.qty++:cart.push({...p,qty:1});msg("Mahsulot savatga qo‘shildi")}
+function openProduct(id){
+selected=catalog.find(x=>x.id===id);
+if(!selected)return;
+const fields=Array.isArray(selected.fields)?selected.fields:[];
+const form=fields.map((f,i)=>{
+const key=String(f.key||("field_"+i));
+const label=f.label?.uz||f.label?.en||key;
+const placeholder=f.placeholder?.uz||f.placeholder?.en||"Ma'lumot kiriting";
+const pattern=f.pattern?`pattern="${esc(f.pattern)}"`:"";
+const required=f.required!==false;
+return `<div class="field"><label for="order-field-${esc(key)}">${esc(label)}${required?' *':''}</label><input id="order-field-${esc(key)}" data-order-field="${esc(key)}" type="text" maxlength="160" placeholder="${esc(placeholder)}" ${required?'required':''} ${pattern} autocomplete="off"></div>`;
+}).join("");
+document.getElementById("detailPanel").innerHTML=`<div class="detail-image"><img src="${esc(selected.logo_url||art(selected.game))}" alt="${esc(selected.game)}" onerror="this.style.display='none'"></div><div class="product-game">${esc(selected.game)}</div><h2>${esc(selected.title)}</h2><div class="detail-price">${money(selected.price_uzs)}</div><div class="notice">Xarid summasi DONATPAY balansingizdan yechiladi. Balansingiz yetarli bo‘lishi kerak.</div>${form||'<div class="notice">Bu mahsulot uchun kiritish maydoni topilmadi.</div>'}<button class="primary wide" onclick="createOrder(decodeURIComponent('${jsArg(selected.id)}'))">Balansdan xarid qilish</button><button class="secondary wide" style="margin-top:9px" onclick="addCart(decodeURIComponent('${jsArg(selected.id)}'));go('cart')">Savatga qo‘shish</button>`;
+go("detail");
+}
+async function api(url,options={}){if(!initData)throw Error("Mini Appni Telegram bot ichidan oching.");let r=await fetch(url,{...options,headers:{...headers,...(options.headers||{})}});let d={};try{d=await r.json()}catch{}if(!r.ok)throw Error(d.detail||"Server xatosi");return d}
+async function createOrder(id){
+const item=catalog.find(x=>x.id===id);
+if(!item)return msg("Mahsulot topilmadi");
+const fields={};
+for(const f of (item.fields||[])){
+const key=String(f.key||"");
+const el=document.querySelector(`[data-order-field="${CSS.escape(key)}"]`);
+if(!el)return msg("Kiritish maydoni topilmadi: "+key);
+const value=el.value.trim();
+if(f.required!==false&&!value)return msg((f.label?.uz||f.label?.en||key)+" maydonini to'ldiring");
+if(value&&f.pattern){
+try{if(!new RegExp(f.pattern).test(value))return msg("Kiritilgan ma'lumot formati noto'g'ri: "+(f.label?.uz||f.label?.en||key));}
+catch(e){console.error("YuPay pattern xatosi",key,e);}
+}
+fields[key]=value;
+}
+const player=fields.player_id||Object.values(fields)[0]||"";
+if(player.length<2)return msg("O'yin hisob ma'lumotini kiriting");
+try{
+const submitButton=document.querySelector("#detailPanel .primary");
+const requestId=submitButton.dataset.requestId||(submitButton.dataset.requestId=crypto.randomUUID());
+submitButton.disabled=true;
+const r=await api("/api/orders",{method:"POST",body:JSON.stringify({item_id:id,request_id:requestId,fields,player_id:player,payment_method:"wallet"})});
+msg(r.message||("Buyurtma #"+r.order_id+" yaratildi."));
+if(window.refreshWallet)window.refreshWallet();
+go("orders");
+}catch(e){msg(e.message);}
+finally{const submitButton=document.querySelector("#detailPanel .primary");if(submitButton)submitButton.disabled=false;}
+}
+function renderCart(){let el=document.getElementById("cartItems");if(!cart.length){el.innerHTML='<div class="empty">Savat hozircha bo‘sh</div>';document.getElementById("total").textContent=money(0);return}el.innerHTML=cart.map(p=>`<div class="line"><img src="${art(p.game)}" alt=""><div class="line-main">${esc(p.game)} · ${esc(p.title)}<small>${p.qty} dona</small></div><b>${money(p.price_uzs*p.qty)}</b><button class="link" onclick="removeCart(decodeURIComponent('${jsArg(p.id)}'))" aria-label="Mahsulotni o‘chirish">O‘chirish</button></div>`).join("");document.getElementById("total").textContent=money(cart.reduce((s,p)=>s+p.price_uzs*p.qty,0))}
+function removeCart(id){cart=cart.filter(p=>p.id!==id);renderCart()}
+function checkout(){if(!cart.length)return msg("Savat bo‘sh");if(cart.length>1)return msg("Hozircha mahsulotlarni bittadan rasmiylashtiring");openProduct(cart[0].id)}
+async function loadOrders(){let el=document.getElementById("ordersList");el.textContent="Yuklanmoqda...";try{let rows=await api("/api/orders");el.innerHTML=rows.length?rows.map(o=>`<div class="line"><img src="${art(o.game)||art("PUBG Mobile")}"><div class="line-main">#${o.id} · ${esc(o.game)} ${esc(o.title)}<small>${esc(o.player_id)}</small><span class="status">${esc(o.status)}</span></div><b>${money(o.amount)}</b></div>`).join(""):'<div class="empty">Buyurtmalar mavjud emas</div>'}catch(e){el.textContent=e.message}}
+async function loadProfile(){try{let u=await api("/api/me"),name=[u.first_name,u.last_name].filter(Boolean).join(" ")||"Foydalanuvchi";document.getElementById("profileName").textContent=name;document.getElementById("username").textContent=u.username?"@"+u.username:"Telegram hisobi";document.getElementById("avatar").textContent=name[0].toUpperCase();document.getElementById("profileAvatar").textContent=name[0].toUpperCase();document.getElementById("topName").textContent=u.first_name||"Profil";document.getElementById("session").textContent="Tasdiqlangan"}catch(e){document.getElementById("session").textContent="Telegram orqali kiring"}}
+async function init(){try{catalog=await api("/api/catalog");if(!Array.isArray(catalog))throw Error("Katalog formati noto'g'ri");games=[...new Set(catalog.map(p=>p.game))];}catch(e){catalog=[];games=[];msg("Katalog yuklanmadi: "+e.message)}renderFeatured();renderHomeRows();renderFilters();renderCategoryFilters();renderProducts();if(initData)loadProfile();else document.getElementById("session").textContent="Telegram orqali kiring"}init();
+</script><script src="/static/wallet.js"></script></body></html>

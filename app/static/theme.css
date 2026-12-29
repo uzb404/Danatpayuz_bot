@@ -1,0 +1,128 @@
+:root {
+  color-scheme: dark;
+  --bg: #090a0b;
+  --p: #141516;
+  --line: #dbb55228;
+  --purple: #ddb65d;
+  --text: #f6f1e5;
+  --muted: #a6a093;
+}
+
+* { -webkit-tap-highlight-color: transparent; }
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 82% 0%, #b58a3412, transparent 34%),
+    radial-gradient(ellipse at 8% 45%, #b58a3408, transparent 30%),
+    var(--bg);
+  color: var(--text);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  letter-spacing: .05px;
+}
+button, input { font: inherit; }
+button { transition: transform .16s ease, border-color .16s ease, background .16s ease, opacity .16s ease; }
+button:hover { border-color: #e0bc6870; }
+button:active { transform: scale(.985); }
+button:focus-visible, input:focus-visible { outline: 2px solid #e4c271; outline-offset: 2px; }
+button:disabled { cursor: wait; opacity: .65; }
+.app { max-width: 760px; padding: 14px 16px 110px; }
+header { height: 54px; margin: 0 1px 17px; }
+.brand { gap: 9px; color: #f5ecd8; font-size: 14px; letter-spacing: 1.7px; }
+.logo { width: 36px; height: 36px; border: 1px solid #ffe29a60; border-radius: 12px; background: linear-gradient(145deg,#f0d58e,#9a7126); box-shadow: 0 6px 24px #b488302c; }
+.logo svg { width: 20px; filter: drop-shadow(0 1px 2px #4d3813); }
+.profile-chip { gap: 8px; padding: 4px 11px 4px 4px; border: 1px solid var(--line); border-radius: 15px; background: #141516; color: #eee5d3; }
+.avatar { background: linear-gradient(145deg,#e9ca79,#875f1b); color: #17130b; }
+.hero { min-height: 224px; padding: 26px 23px; border: 1px solid #e1bb6533; border-radius: 22px; background: linear-gradient(115deg,#191817,#111212 72%,#17150f); box-shadow: 0 22px 60px #0005; }
+.hero:after { width: 300px; height: 300px; right: -100px; top: -120px; background: radial-gradient(circle,#e3ba5530,transparent 70%); }
+.eyebrow { color: var(--purple); letter-spacing: 2px; }
+h1 { max-width: 490px; font-size: clamp(28px,7vw,42px); line-height: 1.1; letter-spacing: -1px; }
+.gradient { background: linear-gradient(90deg,#fff3cc,#e5c36f,#b28331); background-clip: text; color: transparent; }
+.hero p { color: #b8b1a1; max-width: 420px; }
+.primary,.buy,.dc-action { color: #1b160a; background: linear-gradient(120deg,#f0d58e,#c29a47); box-shadow: 0 8px 25px #b88c3026; }
+.primary:hover,.buy:hover,.dc-action:hover { background: linear-gradient(120deg,#ffe6a4,#d3aa54); }
+.secondary,.add { color: #e5d7b6; background: #ffffff08; border: 1px solid #dbc1713d; }
+.link { color: #e2c274; }
+.section-head { margin: 28px 2px 14px; }
+.section-head h2 { color: #f3ead8; font-size: 17px; letter-spacing: .15px; }
+.section-head p { color: var(--muted); line-height: 1.5; }
+.games { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 11px; }
+.game { min-width: 0; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(145deg,#1a1a19,#111213); box-shadow: 0 8px 25px #0003; }
+.game:hover { transform: translateY(-2px); border-color: #e1bc6666; }
+.game img { height: 124px; background: #171717; }
+.game-info { min-height: 57px; padding: 11px 12px; }
+.game-info strong { color: #f0e8d8; }
+.game-info small { color: var(--muted); }
+.home-donations-head { margin-top: 28px; }
+.donation-group { margin: 17px 0 21px; }
+.donation-group-title { margin-bottom: 10px; color: #f0e4c7; font-size: 13px; letter-spacing: .2px; }
+.donation-track { gap: 9px; padding-bottom: 12px; scrollbar-color: #786333 #161616; }
+.donation-card { flex-basis: 154px; min-width: 154px; border: 1px solid #d6b35b2c; border-radius: 15px; background: linear-gradient(145deg,#1a1a19,#111213); box-shadow: 0 8px 22px #0003; }
+.donation-card:hover { border-color: #e0bc6870; transform: translateY(-2px); }
+.donation-card .dc-game { color: #d4b96d; }
+.donation-card .dc-title { color: #f1eadb; }
+.donation-card .dc-price { color: #edcf7e; }
+.donation-card .dc-action { border-radius: 9px; }
+.game-banner { padding: 12px; border: 1px solid var(--line); border-radius: 15px; background: linear-gradient(110deg,#191817,#111212); }
+.game-banner img { border: 1px solid #d6b35b44; }
+.game-banner strong { color: #f0e4c7; }
+.search,.field input { color: #f5f0e5; background: #111213; border: 1px solid #d7b25335; border-radius: 12px; }
+.search::placeholder,.field input::placeholder { color: #777165; }
+.search:focus,.field input:focus { border-color: #dfbd69; box-shadow: 0 0 0 3px #d6b35b19; }
+.filters { gap: 7px; scrollbar-width: thin; scrollbar-color: #786333 transparent; }
+.filter-caption { margin: 7px 2px 2px; color: var(--muted); font-size: 10px; font-weight: 700; }
+.filter { padding: 9px 12px; border: 1px solid #d7b2532d; border-radius: 11px; color: #c0b7a2; background: #141516; }
+.filter.active { color: #17130a; background: linear-gradient(120deg,#f0d58e,#c29a47); border-color: transparent; }
+.products { gap: 10px; }
+.product { grid-template-columns: 48px minmax(0,1fr) auto; gap: 11px; padding: 11px; border: 1px solid #d7b25328; border-radius: 15px; background: linear-gradient(110deg,#191a19,#121314); box-shadow: 0 7px 22px #0003; }
+.product:hover { border-color: #d8b75a68; }
+.product-icon { width: 44px; height: 44px; min-width: 44px; border: 1px solid #e1bc6645; border-radius: 13px; background: linear-gradient(145deg,#302715,#151413); box-shadow: inset 0 0 17px #d5ae4820; }
+.product-icon svg { width: 100%; height: 100%; }
+.product-game { color: #d2b66b; letter-spacing: .5px; }
+.mini-game-logo,.dc-logo { border: 1px solid #d6b35b33; background: #211d14; }
+.mini-game-logo img,.dc-logo img { object-fit: cover; }
+.product-title { color: #f2ecdf; font-size: 12px; }
+.product-price { color: #edcf7e; font-size: 13px; }
+.product .actions { min-width: 82px; gap: 6px; }
+.product .actions button { min-height: 34px; padding: 8px 9px; border-radius: 9px; }
+.panel { border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(145deg,#191a19,#111213); box-shadow: 0 12px 35px #0003; }
+.detail-image { border: 1px solid #d8b75a38; background: #111; }
+#detailPanel h2 { margin: 7px 0; color: #f5ecd9; }
+.detail-price { color: #f0d184; }
+.field label { color: #d6cdbb; }
+.notice { border: 1px solid #d7b25335; background: #d7b2530d; color: #d9cba9; }
+.status { border: 1px solid #d7b2532e; background: #d7b25314; color: #e4c775; }
+.empty { color: var(--muted); }
+.line { gap: 12px; border-color: #ffffff12; }
+.line img { border: 1px solid #d6b35b38; background: #111; }
+.line-main { color: #f0e8d9; line-height: 1.45; }
+.line-main small { color: var(--muted); font-weight: 500; }
+.cart-total { display: flex; justify-content: space-between; padding: 16px 0; color: #f1e7d2; }
+#total { color: #f0d184; }
+.profile-card { display: flex; align-items: center; gap: 14px; }
+.profile-avatar { width: 55px; height: 55px; border: 1px solid #ecd07c55; border-radius: 15px; font-size: 20px; }
+.profile-username { margin-top: 5px; color: var(--muted); font-size: 11px; }
+.panel-title { color: #efdfbd; font-size: 13px; }
+.panel-copy { color: var(--muted); font-size: 11px; line-height: 1.7; }
+.bottom-nav { bottom: max(10px,env(safe-area-inset-bottom)); width: min(570px,calc(100% - 20px)); border: 1px solid #d8b75a39; border-radius: 18px; background: #121313f2; box-shadow: 0 14px 40px #0009; }
+.bottom-nav .nav { color: #8f8b80; }
+.bottom-nav .nav.active { color: #f0d184; }
+.bottom-nav .nav.active svg { filter: drop-shadow(0 0 7px #dbb55240); }
+.toast { border: 1px solid #d7b25350; background: #1c1a15; color: #f0e6d0; box-shadow: 0 12px 32px #0008; }
+#walletPanel .detail-price { font-size: 19px; }
+#walletPanel .notice p { overflow-wrap: anywhere; }
+@media(min-width:700px) { .games { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media(max-width:480px) {
+  .app { padding-right: 12px; padding-left: 12px; }
+  .hero { min-height: 218px; padding: 23px 17px; }
+  .hero-content { max-width: 100%; }
+  .product { grid-template-columns: 42px minmax(0,1fr) auto; gap: 9px; padding: 9px; }
+  .product-icon { width: 40px; height: 40px; min-width: 40px; }
+  .product .actions { min-width: 70px; }
+  .product .actions button { padding: 8px 7px; font-size: 9px; }
+  .donation-card { flex-basis: 146px; min-width: 146px; }
+  .bottom-nav { padding: 6px 5px; }
+  .bottom-nav .nav { font-size: 8px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

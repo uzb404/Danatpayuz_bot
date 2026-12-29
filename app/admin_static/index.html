@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="__ADMIN_CSRF_TOKEN__">
+  <meta name="theme-color" content="#090711">
+  <title>DONATPAY — Admin</title>
+  <link rel="stylesheet" href="/admin-assets/admin.css">
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>DONATPAY <span>Admin</span></h1><div class="sub">ID <b>__ADMIN_ID__</b> · To‘lovlar, foydalanuvchilar, buyurtmalar va katalog</div></div>
+    <div class="header-actions"><button id="refresh" class="refresh" type="button">Yangilash</button><button id="logout" type="button">Chiqish</button></div>
+  </header>
+  <div id="error" class="notice" role="alert"></div>
+  <section id="overview" class="cards" aria-label="Umumiy ko‘rsatkichlar"></section>
+  <nav class="tabs" aria-label="Admin bo‘limlari">
+    <button class="tab active" data-tab="deposits">To‘lovlar</button>
+    <button class="tab" data-tab="orders">Buyurtmalar</button>
+    <button class="tab" data-tab="users">Foydalanuvchilar</button>
+    <button class="tab" data-tab="ledger">Balans harakati</button>
+    <button class="tab" data-tab="catalog">Katalog</button>
+  </nav>
+  <section id="deposits" class="box">
+    <div class="box-head"><h2>Balans to‘ldirish so‘rovlari</h2>
+      <select id="depositStatus" aria-label="To‘lov holati">
+        <option value="all">Barcha holatlar</option><option value="pending_review">Tekshiruvda</option>
+        <option value="awaiting_payment">To‘lov kutilmoqda</option><option value="approved">Tasdiqlangan</option>
+        <option value="rejected">Rad etilgan</option><option value="expired">Muddati tugagan</option>
+      </select>
+    </div>
+    <div id="depositTable" class="table-wrap"></div>
+  </section>
+  <section id="orders" class="box" hidden><div class="box-head"><h2>Buyurtmalar</h2></div><div id="orderTable" class="table-wrap"></div></section>
+  <section id="users" class="box" hidden><div class="box-head"><h2>Foydalanuvchilar va balanslar</h2></div><div id="userTable" class="table-wrap"></div></section>
+  <section id="ledger" class="box" hidden><div class="box-head"><h2>Balans harakati · oxirgi 500 yozuv</h2></div><div id="ledgerTable" class="table-wrap"></div></section>
+  <section id="catalog" class="box" hidden><div class="box-head"><h2>Mahsulotlar katalogi · ko‘rish rejimi</h2></div><div id="catalogTable" class="table-wrap"></div></section>
+</main>
+<script src="/admin-assets/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0b">
+  <title>DONATPAY — Admin login</title>
+  <link rel="stylesheet" href="/admin-assets/admin.css">
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <a class="brand" href="/" aria-label="DONATPAY bosh sahifasi">
+      <span class="brand-mark">D</span><span>DONAT<span class="gold-text">PAY</span></span>
+    </a>
+    <section class="login-card">
+      <span class="eyebrow">XAVFSIZ ADMIN KIRISH</span>
+      <h1>Admin panel</h1>
+      <p>Telegram ID va maxfiy parolingiz bilan kiring. Parol bot chatiga yuborilmaydi.</p>
+      <form id="loginForm" autocomplete="on">
+        <label for="telegramId">Admin Telegram ID</label>
+        <input id="telegramId" name="username" type="text" inputmode="numeric" autocomplete="username" required maxlength="20" placeholder="Masalan: 123456789">
+        <label for="password">Parol</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256" placeholder="Admin parolingiz">
+        <div id="loginError" class="login-error" role="alert" aria-live="polite"></div>
+        <button id="loginButton" class="gold-button" type="submit">Xavfsiz kirish</button>
+      </form>
+      <div class="login-foot"><span class="lock-icon" aria-hidden="true">◆</span> Himoyalangan DONATPAY boshqaruv paneli</div>
+    </section>
+  </main>
+  <script src="/admin-assets/login.js" defer></script>
+</body>
+</html>
