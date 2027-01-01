@@ -204,7 +204,7 @@ const pattern=f.pattern?`pattern="${esc(f.pattern)}"`:"";
 const required=f.required!==false;
 return `<div class="field"><label for="order-field-${esc(key)}">${esc(label)}${required?' *':''}</label><input id="order-field-${esc(key)}" data-order-field="${esc(key)}" type="text" maxlength="160" placeholder="${esc(placeholder)}" ${required?'required':''} ${pattern} autocomplete="off"></div>`;
 }).join("");
-document.getElementById("detailPanel").innerHTML=`<div class="detail-image"><img src="${esc(selected.logo_url||art(selected.game))}" alt="${esc(selected.game)}" onerror="this.style.display='none'"></div><div class="product-game">${esc(selected.game)}</div><h2>${esc(selected.title)}</h2><div class="detail-price">${money(selected.price_uzs)}</div><div class="notice">Xarid summasi DONATPAY balansingizdan yechiladi. Balansingiz yetarli bo‘lishi kerak.</div>${form||'<div class="notice">Bu mahsulot uchun kiritish maydoni topilmadi.</div>'}<button class="primary wide" onclick="createOrder(decodeURIComponent('${jsArg(selected.id)}'))">Balansdan xarid qilish</button><button class="secondary wide" style="margin-top:9px" onclick="addCart(decodeURIComponent('${jsArg(selected.id)}'));go('cart')">Savatga qo‘shish</button>`;
+document.getElementById("detailPanel").innerHTML=`<div class="detail-image"><img src="${esc(selected.logo_url||art(selected.game))}" alt="${esc(selected.game)}" onerror="this.style.display='none'"></div><div class="product-game">${esc(selected.game)}</div><h2>${esc(selected.title)}</h2><div class="detail-price">${money(selected.price_uzs)}</div><div class="notice">Xarid summasi DONATPAY balansingizdan yechiladi. Balansingiz yetarli bo‘lishi kerak.</div><div class="field"><label for="promoCode">Promokod (ixtiyoriy)</label><input id="promoCode" type="text" maxlength="32" autocomplete="off" placeholder="Promokodni kiriting"></div>${form||'<div class="notice">Bu mahsulot uchun kiritish maydoni topilmadi.</div>'}<button class="primary wide" onclick="createOrder(decodeURIComponent('${jsArg(selected.id)}'))">Balansdan xarid qilish</button><button class="secondary wide" style="margin-top:9px" onclick="addCart(decodeURIComponent('${jsArg(selected.id)}'));go('cart')">Savatga qo‘shish</button>`;
 go("detail");
 }
 async function api(url,options={}){if(!initData && url!=="/api/catalog")throw Error("Mini Appni Telegram bot ichidan oching.");let r=await fetch(url,{...options,headers:{...headers,...(options.headers||{})}});let d={};try{d=await r.json()}catch{}if(!r.ok)throw Error(d.detail||"Server xatosi");return d}
@@ -230,7 +230,7 @@ try{
 const submitButton=document.querySelector("#detailPanel .primary");
 const requestId=submitButton.dataset.requestId||(submitButton.dataset.requestId=crypto.randomUUID());
 submitButton.disabled=true;
-const r=await api("/api/orders",{method:"POST",body:JSON.stringify({item_id:id,request_id:requestId,fields,player_id:player,payment_method:"wallet"})});
+const r=await api("/api/orders",{method:"POST",body:JSON.stringify({item_id:id,request_id:requestId,fields,player_id:player,payment_method:"wallet",promo_code:document.getElementById("promoCode")?.value.trim()||""})});
 msg(r.message||("Buyurtma #"+r.order_id+" yaratildi."));
 if(window.refreshWallet)window.refreshWallet();
 go("orders");

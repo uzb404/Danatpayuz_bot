@@ -81,6 +81,7 @@ class WalletFlowTests(unittest.TestCase):
         item = {
             "id": "test-sku",
             "price_uzs": 12000,
+            "supplier_cost_uzs": 10000,
             "game": "Test game",
             "title": "Test top-up",
             "fields": [{"key": "player_id", "required": True}],
@@ -102,7 +103,7 @@ class WalletFlowTests(unittest.TestCase):
             order.status = "delivered"
             return {"success": True, "status": "delivered"}
 
-        with patch.object(main, "get_item", return_value=item), patch.object(
+        with patch.object(main, "managed_item", return_value=item), patch.object(
             main, "submit_topup", side_effect=submit_successfully
         ):
             request = main.OrderRequest(
@@ -126,9 +127,10 @@ class WalletFlowTests(unittest.TestCase):
             self.assertEqual(wallet_balance(db, 42), 8000)
 
     def test_insufficient_balance_does_not_submit_or_create_order(self):
-        with patch.object(main, "get_item", return_value={
+        with patch.object(main, "managed_item", return_value={
             "id": "test-sku",
             "price_uzs": 12000,
+            "supplier_cost_uzs": 10000,
             "fields": [{"key": "player_id", "required": True}],
         }), patch.object(main, "submit_topup") as submit:
             with self.assertRaises(main.HTTPException) as error:

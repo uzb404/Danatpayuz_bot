@@ -22,6 +22,8 @@
     <button class="tab" data-tab="users">Foydalanuvchilar</button>
     <button class="tab" data-tab="ledger">Balans harakati</button>
     <button class="tab" data-tab="catalog">Katalog</button>
+    <button class="tab" data-tab="sales">Savdo hisoboti</button>
+    <button class="tab" data-tab="promos">Promokodlar</button>
   </nav>
   <section id="deposits" class="box">
     <div class="box-head"><h2>Balans to‘ldirish so‘rovlari</h2>
@@ -36,7 +38,37 @@
   <section id="orders" class="box" hidden><div class="box-head"><h2>Buyurtmalar</h2></div><div id="orderTable" class="table-wrap"></div></section>
   <section id="users" class="box" hidden><div class="box-head"><h2>Foydalanuvchilar va balanslar</h2></div><div id="userTable" class="table-wrap"></div></section>
   <section id="ledger" class="box" hidden><div class="box-head"><h2>Balans harakati · oxirgi 500 yozuv</h2></div><div id="ledgerTable" class="table-wrap"></div></section>
-  <section id="catalog" class="box" hidden><div class="box-head"><h2>Mahsulotlar katalogi · ko‘rish rejimi</h2></div><div id="catalogTable" class="table-wrap"></div></section>
+  <section id="catalog" class="box" hidden>
+    <div class="box-head"><h2>Katalog va narx boshqaruvi</h2></div>
+    <div class="catalog-controls">
+      <label>Umumiy ustama (UZS)<input id="globalMarkup" type="number" min="0" max="10000000" step="1"></label>
+      <button id="saveGlobalMarkup" class="gold-button" type="button">Ustamani saqlash</button>
+      <button id="syncCatalog" type="button">YuPay’dan yangilash</button>
+      <span id="catalogSyncStatus" class="muted"></span>
+    </div>
+    <p class="hint">O‘yin ustamasi umumiy ustamaga qo‘shiladi. Qo‘lda berilgan mahsulot narxi tannarxdan past bo‘lishi mumkin emas.</p>
+    <h3>O‘yinlar bo‘yicha qo‘shimcha ustama</h3>
+    <div id="gameMarkupTable" class="table-wrap"></div>
+    <div class="box-head catalog-search-head"><h3>Mahsulotlar va narxlar</h3><input id="catalogSearch" type="search" placeholder="O‘yin yoki paketni qidiring" aria-label="Katalogdan qidirish"></div>
+    <div id="catalogTable" class="table-wrap"></div>
+  </section>
+  <section id="sales" class="box" hidden>
+    <div class="box-head"><h2>Savdo hisoboti · oxirgi 30 kun</h2><button id="refreshSales" type="button">Yangilash</button></div>
+    <div id="salesCards" class="cards"></div>
+    <p id="salesNote" class="hint"></p>
+  </section>
+  <section id="promos" class="box" hidden>
+    <div class="box-head"><h2>Promokodlar va chegirmalar</h2></div>
+    <form id="promoForm" class="promo-form">
+      <label>Promokod<input name="code" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_-]+" placeholder="MASALAN, YANGI10"></label>
+      <label>Chegirma turi<select name="discount_type"><option value="percent">Foiz</option><option value="fixed_uzs">Qat’iy UZS</option></select></label>
+      <label>Chegirma miqdori<input name="discount_value" type="number" required min="1" step="1"></label>
+      <label>Foydalanish limiti<input name="max_uses" type="number" min="1" step="1" placeholder="Cheklanmagan"></label>
+      <label>Tugash vaqti<input name="expires_at" type="datetime-local"></label>
+      <button class="gold-button" type="submit">Promokod yaratish</button>
+    </form>
+    <div id="promoTable" class="table-wrap"></div>
+  </section>
 </main>
 <script src="/admin-assets/admin.js"></script>
 </body>

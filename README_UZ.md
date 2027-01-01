@@ -45,7 +45,7 @@ Tunnel URL har ishga tushganda o'zgaradi va faqat `start.ps1` ishlayotgan paytda
 
 ## Xarid va admin oqimi
 
-Web admin panelini ochish: Telegram botga shaxsiy chatda `/admin` yuboring, berilgan tugmani bosing, so'ng `ADMIN_IDS` dagi Telegram ID va `ADMIN_WEB_PASSWORD` bilan kiring. Yoki HTTPS manzilga `/admin` qo'shib oching. Panel ko'rsatkichlar, to'lov so'rovlari, buyurtmalar, foydalanuvchilar, balans harakatlari va mahalliy katalogni ko'rsatadi; to'lovni tasdiqlash/rad etish hamda YuPay'da bajarilmaganini qo'lda tekshirilgan buyurtmaga pul qaytarish mumkin. Mahsulot narxi/katalogini paneldan o'zgartirish hozircha qo'llab-quvvatlanmaydi; ular mahalliy snapshot'dan keladi.
+Web admin panelini ochish: Telegram botga shaxsiy chatda `/admin` yuboring, berilgan tugmani bosing, so'ng `ADMIN_IDS` dagi Telegram ID va `ADMIN_WEB_PASSWORD` bilan kiring. Yoki HTTPS manzilga `/admin` qo'shib oching. Panel ko'rsatkichlar, to'lovlar, buyurtmalar, foydalanuvchilar, balans harakati, katalog, savdo hisoboti va promokodlarni boshqaradi. Katalog bo'limida YuPay snapshot'ini API'dan yangilash, umumiy/o'yin ustamasini belgilash, mahsulotni yashirish va maxsus narx qo'yish mumkin. Maxsus narx YuPay tannarxidan past bo'lishi mumkin emas; mahsulot narxi yangi buyurtmalarga darhol qo'llanadi, mavjud buyurtmalar o'zgarmaydi. Balans tuzatishlari sabab bilan audit jurnaliga yoziladi.
 
 Admin parolini PowerShell'da generatsiya qilish uchun: `[guid]::NewGuid().ToString('N') + [guid]::NewGuid().ToString('N')`. Natijani `.env` ichidagi `ADMIN_WEB_PASSWORD` ga yozing; uni chatga yubormang. Admin login urinishlarini cheklash xotirada saqlanadi; bir nechta server worker/instans ishlatiladigan production'da umumiy rate-limit va HTTPS reverse proxy sozlang.
 
@@ -62,10 +62,14 @@ Foydalanuvchi “To'ladim” deb yolg'on yuborishi mumkin; bu balansga pul qo'sh
 Telegram Web App HTTPS talab qiladi. Backend internetdan `BOT_PUBLIC_URL` orqali ochilishi va shu URL BotFather'dagi Mini App URL'iga mos bo'lishi kerak. Ishlab chiqarishda doimiy domenli HTTPS hosting, zaxira nusxalar, monitoring va serverdagi maxfiy sozlamalar zarur. `start.ps1` lokal backend va polling botni ishga tushiradi; `-QuickTunnel` bilan vaqtinchalik Cloudflare HTTPS tunnel ham ochadi.
 Production'ga chiqarishdan oldin doimiy domenni `BOT_PUBLIC_URL` va BotFather Mini App sozlamasiga kiriting, real YuPay merchant kaliti hamda narxlarni tekshiring, admin/karta ma'lumotlarini sozlang va sinov xaridini bajaring. SQLite bitta server instansiyasi uchun; bir nechta instans yoki yuqori trafikda doimiy saqlanadigan, umumiy ma'lumotlar bazasini tanlang. Lokal tunnel production hosting o'rnini bosmaydi.
 
+Serverga joylashdan oldin `requirements.txt`, `app/` (shu jumladan `app/static/` dizayn va rasm fayllari) hamda `data/yupay_prices.json` ni joylang. Hosting panelida maxfiy sozlamalarni environment variable/secret sifatida kiriting; `.env`, `.venv`, lokal `.db`, log va backup fayllarni server paketiga qo'shmang. Backendni process manager ostida, HTTPS reverse proxy ortida ishga tushiring; Telegram botning polling jarayonini esa bitta nusxada alohida doimiy jarayon sifatida yurgizing. Ishga tushgach `/health` manzilini, Mini App'ni Telegram ichida, balans/to'lov va buyurtma oqimlarini tekshiring. Hosting turi aniqlanmaguncha providerga xos deploy fayli (masalan, Docker yoki platforma manifesti) qo'shilmagan.
+
 ## Hozirgi cheklovlar
 
 - Karta o'tkazmasi avtomatik tan olinmaydi; admin bank ilovasidan qo'lda tekshiradi.
-- Katalog/narxlar mahalliy `data/yupay_prices.json` snapshot'idan; narx va YuPay API statusi ishga chiqarishdan oldin tekshirilishi kerak.
+- Mini App katalogi ishga tushganda mahalliy `data/yupay_prices.json` snapshot'idan xizmat qiladi. Yangilash admin panelidan qo'lda boshlanadi; YuPay API xato qaytarsa eski snapshot saqlanadi. Serverga chiqishdan oldin admin panelda sinxronlashni tekshiring.
+- Umumiy ustama ilk DB yaratilganda `YUPAY_MARKUP_UZS` dan olinadi (standart 812 UZS); keyingi o'zgarishlar admin panelda saqlanadi. O'yin ustamasi bunga qo'shiladi; mahsulot narx override'i yakuniy sotuv narxini belgilaydi.
+- Foyda hisoboti taxminiy yalpi foydani ko'rsatadi. Yangi buyurtmalarda YuPay tannarxi saqlanadi; avvalgi buyurtmalarda tannarx bo'lmagani uchun ularning foydasi aniq hisoblanmaydi.
 - YuPay timeout/aloqa uzilsa, order status'ini merchant panelida tekshirmasdan qayta yubormang.
 - Ishga tushirishdan oldin real YuPay merchant API kaliti, karta rekvizitlari, admin ID va HTTPS domen bilan sinov buyurtmasi bajaring.
 - Admin sessiyasi 8 soatdan keyin tugaydi va chiqishda bekor qilinadi; `ADMIN_IDS` hamda 24+ belgilik parolni sozlamasdan ilova ishga tushmaydi.

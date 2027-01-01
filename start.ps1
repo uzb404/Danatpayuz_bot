@@ -60,7 +60,7 @@ try {
         if (-not $publicUrl) { throw 'Cloudflare HTTPS URL topilmadi; cloudflared loglarini tekshiring.' }
         $healthUrl = "$publicUrl/health"
         $tunnelReady = $false
-        for ($attempt = 0; $attempt -lt 15; $attempt++) {
+        for ($attempt = 0; $attempt -lt 45; $attempt++) {
             if ($tunnel.HasExited) { throw 'Cloudflare Tunnel health-check vaqtida to‘xtadi; cloudflared loglarini tekshiring.' }
             try {
                 $health = Invoke-RestMethod -Uri $healthUrl -TimeoutSec 2 -ErrorAction Stop

@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+from threading import Lock
 from decimal import Decimal, ROUND_CEILING
 from app.config import settings
 
@@ -43,6 +44,9 @@ def load_catalog():
     if not DATA.exists():
         raise FileNotFoundError(f"YuPay katalogi topilmadi: {DATA}")
     brands = json.loads(DATA.read_text(encoding="utf-8-sig"))
+    return load_catalog_data(brands)
+
+def load_catalog_data(brands):
     items = []
     for brand in brands:
         slug = brand.get("slug")
@@ -84,6 +88,31 @@ def load_catalog():
 
 CATALOG = load_catalog()
 CATALOG_BY_ID = {x["id"]: x for x in CATALOG}
+_catalog_lock = Lock()
+_snapshot_mtime = DATA.stat().st_mtime_ns
+
+
+def _replace_catalog(items):
+    global _snapshot_mtime
+    CATALOG[:] = items
+    CATALOG_BY_ID.clear()
+    CATALOG_BY_ID.update({item["id"]: item for item in items})
+    _snapshot_mtime = DATA.stat().st_mtime_ns
+    return len(items)
+
+
+def reload_catalog():
+    with _catalog_lock:
+        return _replace_catalog(load_catalog())
+
+
+def refresh_catalog_if_changed():
+    with _catalog_lock:
+        if DATA.stat().st_mtime_ns == _snapshot_mtime:
+            return len(CATALOG)
+        return _replace_catalog(load_catalog())
+
 
 def get_item(item_id):
+    refresh_catalog_if_changed()
     return CATALOG_BY_ID.get(str(item_id))

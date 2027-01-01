@@ -51,8 +51,28 @@ select option { background: #111; }.notice { display: none; margin-bottom: 13px;
 .gold-button { min-height: 46px; border-radius: 12px; margin-top: 7px; }.login-error { min-height: 0; color: #f2a194; font-size: 12px; line-height: 1.5; }.login-error:empty { display: none; }
 .login-foot { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 22px; color: #898477; font-size: 10px; }.lock-icon { color: var(--gold); font-size: 9px; }
 
+.catalog-controls,.promo-form { display: flex; align-items: end; flex-wrap: wrap; gap: 10px; }
+.catalog-controls label,.promo-form label { display: grid; gap: 6px; color: #ddd5c4; font-size: 11px; font-weight: 700; }
+.catalog-controls input { width: 190px; min-height: 42px; }
+.promo-form { display: grid; grid-template-columns: repeat(auto-fit,minmax(160px,1fr)); margin: 4px 0 18px; padding: 14px; border: 1px solid var(--line); border-radius: 13px; background: #101112; }
+.promo-form input,.promo-form select { width: 100%; min-height: 42px; }
+.catalog-search-head { margin-top: 18px; }
+.catalog-search-head h3,.box > h3 { margin: 17px 0 10px; font-size: 13px; }
+.catalog-search-head input { width: min(100%,300px); min-height: 40px; }
+.hint,.muted { color: var(--muted); font-size: 11px; line-height: 1.6; }
+.hint { margin: 10px 0 16px; }
+.table-wrap input[type="number"] { width: 120px; min-height: 36px; padding: 7px; }
+.table-wrap input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--gold); }
+.save-product { color: var(--gold-bright); }
+.sales-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(160px,1fr)); gap: 10px; }
+.sales-card { display: flex; flex-direction: column; gap: 8px; padding: 15px; border: 1px solid var(--line); border-radius: 13px; background: #151617; }
+.sales-card span { color: var(--muted); font-size: 11px; }
+.sales-card strong { color: var(--gold-bright); font-size: 18px; overflow-wrap: anywhere; }
+
 @media (max-width:760px) {
   main { padding: 18px 12px 36px; }.cards { grid-template-columns: repeat(2,minmax(120px,1fr)); gap: 9px; }.card { padding: 13px; }.card strong { font-size: 18px; }
   header { align-items: flex-start; }.header-actions { flex-direction: column; }.box { padding: 12px; }.box-head { align-items: flex-start; flex-direction: column; }
   .login-page { padding: 18px; }
+  .catalog-controls { align-items: stretch; }.catalog-controls label,.catalog-controls input { width: 100%; }.catalog-controls button { min-height: 42px; }
+  .promo-form { grid-template-columns: 1fr; }.catalog-search-head input { width: 100%; }
 }

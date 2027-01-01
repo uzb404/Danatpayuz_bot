@@ -17,6 +17,7 @@ const labels = {
   created: "Yaratildi",
 };
 let currentTab = "deposits";
+let catalogProducts = [];
 
 async function api(url, options = {}) {
   const response = await fetch(url, {
@@ -189,11 +190,12 @@ async function refundOrder(id) {
 
 async function loadUsers() {
   const users = await api("/api/admin/users");
-  table("userTable", ["Telegram ID", "Balans", "Buyurtmalar", "Oxirgi o‘zgarish"], users.map(user => [
+  table("userTable", ["Telegram ID", "Balans", "Buyurtmalar", "Oxirgi o‘zgarish", "Amallar"], users.map(user => [
     user.telegram_id,
     money(user.balance_uzs),
     user.order_count,
     user.updated_at,
+    actionButton("Balansni tuzatish", "refund", () => adjustBalance(user.telegram_id, user.balance_uzs)),
   ]));
 }
 
@@ -211,15 +213,178 @@ async function loadLedger() {
 }
 
 async function loadCatalog() {
-  const products = await api("/api/admin/catalog");
-  table("catalogTable", ["SKU", "O‘yin", "Mahsulot", "Narx", "Mavjud", "Qoldiq"], products.map(product => [
-    product.id,
-    product.game,
-    product.title,
-    money(product.price_uzs),
-    product.in_stock ? "Ha" : "Yo‘q",
-    product.stock,
-  ]));
+  const [products, settings] = await Promise.all([
+    api("/api/admin/catalog"),
+    api("/api/admin/catalog/settings"),
+  ]);
+  catalogProducts = products;
+  document.getElementById("globalMarkup").value = settings.global_markup_uzs;
+  document.getElementById("catalogSyncStatus").textContent = settings.catalog_last_synced_at
+    ? `Oxirgi sinxronlash: ${new Date(settings.catalog_last_synced_at).toLocaleString("uz-UZ")}`
+    : "YuPay katalogi hali sinxronlanmagan.";
+  renderGameMarkups(settings.games);
+  renderCatalogProducts();
+}
+
+function renderGameMarkups(games) {
+  const rows = games.map(game => {
+    const amount = document.createElement("input");
+    amount.type = "number";
+    amount.min = "0";
+    amount.max = "10000000";
+    amount.step = "1";
+    amount.value = game.markup_uzs;
+    amount.setAttribute("aria-label", `${game.name} ustamasi UZS`);
+    const save = actionButton("Saqlash", "save-product", async () => {
+      try {
+        await api(`/api/admin/catalog/games/${encodeURIComponent(game.slug)}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ markup_uzs: Number(amount.value) }),
+        });
+        showError("");
+        await loadCatalog();
+      } catch (error) {
+        showError(error.message);
+      }
+    });
+    return [game.name, amount, save];
+  });
+  table("gameMarkupTable", ["O‘yin", "Qo‘shimcha ustama (UZS)", "Amallar"], rows);
+}
+
+function renderCatalogProducts() {
+  const query = document.getElementById("catalogSearch").value.trim().toLowerCase();
+  const products = catalogProducts.filter(product =>
+    `${product.game} ${product.title} ${product.id}`.toLowerCase().includes(query),
+  );
+  const rows = products.map(product => {
+    const enabled = document.createElement("input");
+    enabled.type = "checkbox";
+    enabled.checked = product.enabled;
+    enabled.setAttribute("aria-label", `${product.title} mahsuloti faol`);
+    const override = document.createElement("input");
+    override.type = "number";
+    override.min = String(product.supplier_cost_uzs);
+    override.step = "1";
+    override.placeholder = "Avtomatik";
+    override.value = product.price_override_uzs ?? "";
+    override.setAttribute("aria-label", `${product.title} maxsus narxi UZS`);
+    const save = actionButton("Saqlash", "save-product", async () => {
+      const overrideValue = override.value.trim();
+      const price = overrideValue ? Number(overrideValue) : null;
+      if (overrideValue && (!Number.isSafeInteger(price) || price < product.supplier_cost_uzs)) {
+        showError("Maxsus narx YuPay tannarxidan past bo‘lmasin.");
+        return;
+      }
+      try {
+        await api(`/api/admin/catalog/${encodeURIComponent(product.id)}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ enabled: enabled.checked, price_override_uzs: price }),
+        });
+        showError("");
+        await loadCatalog();
+      } catch (error) {
+        showError(error.message);
+      }
+    });
+    return [
+      product.id,
+      product.game,
+      product.title,
+      money(product.supplier_cost_uzs),
+      money(product.price_uzs),
+      enabled,
+      override,
+      save,
+    ];
+  });
+  table(
+    "catalogTable",
+    ["SKU", "O‘yin", "Paket", "YuPay tannarxi", "Sotuv narxi", "Faol", "Maxsus narx", "Amallar"],
+    rows,
+  );
+}
+
+async function loadSalesReport() {
+  const report = await api("/api/admin/reports/sales?days=30");
+  const cards = [
+    ["Sotilgan buyurtmalar", report.orders],
+    ["Tushum", money(report.revenue_uzs)],
+    ["YuPay tannarxi", money(report.supplier_cost_uzs)],
+    ["Taxminiy yalpi foyda", money(report.estimated_profit_uzs)],
+  ];
+  const root = document.getElementById("salesCards");
+  root.replaceChildren();
+  cards.forEach(([label, value]) => {
+    const card = document.createElement("div");
+    card.className = "sales-card";
+    const name = document.createElement("span");
+    name.textContent = label;
+    const amount = document.createElement("strong");
+    amount.textContent = text(value);
+    card.append(name, amount);
+    root.append(card);
+  });
+  document.getElementById("salesNote").textContent =
+    `${report.orders_without_cost} ta eski buyurtmada tannarx saqlanmagan; `
+    + `${report.failed_orders} ta xato, ${report.refunded_orders} ta qaytarilgan buyurtma. `
+    + "Foyda faqat yetkazilgan/qabul qilingan buyurtmalar va saqlangan tannarx asosida taxmin qilinadi.";
+}
+
+async function loadPromos() {
+  const promos = await api("/api/admin/promos");
+  const rows = promos.map(promo => [
+    promo.code,
+    promo.discount_type === "percent" ? `${promo.discount_value}%` : money(promo.discount_value),
+    promo.max_uses === null ? "Cheklanmagan" : `${promo.used_count} / ${promo.max_uses}`,
+    promo.expires_at ? new Date(promo.expires_at).toLocaleString("uz-UZ") : "Muddatsiz",
+    promo.active ? "Faol" : "O‘chirilgan",
+    actionButton(promo.active ? "O‘chirish" : "Yoqish", promo.active ? "reject" : "approve", async () => {
+      try {
+        await api(`/api/admin/promos/${promo.id}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ active: !promo.active }),
+        });
+        await loadPromos();
+      } catch (error) {
+        showError(error.message);
+      }
+    }),
+  ]);
+  table("promoTable", ["Kod", "Chegirma", "Ishlatilgan", "Tugash vaqti", "Holat", "Amallar"], rows);
+}
+
+async function adjustBalance(telegramId, currentBalance) {
+  const rawAmount = window.prompt(
+    `Joriy balans: ${money(currentBalance)}\nQo‘shish uchun musbat, ayirish uchun manfiy UZS kiriting:`,
+  );
+  if (rawAmount === null) return;
+  const amount = Number(rawAmount);
+  if (!Number.isSafeInteger(amount) || amount === 0) {
+    showError("Nol bo‘lmagan butun UZS summasini kiriting.");
+    return;
+  }
+  const note = window.prompt("Balans o‘zgarishi sababini yozing (audit uchun):");
+  if (note === null) return;
+  if (note.trim().length < 5) {
+    showError("Sabab kamida 5 ta belgidan iborat bo‘lsin.");
+    return;
+  }
+  if (!window.confirm(`${telegramId} balansini ${amount > 0 ? "+" : ""}${money(amount)} ga o‘zgartirasizmi?`)) return;
+  try {
+    const result = await api(`/api/admin/users/${telegramId}/balance`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ amount_uzs: amount, note: note.trim() }),
+    });
+    showError(result.notification_sent ? "" : "Balans o‘zgardi, ammo foydalanuvchiga bot xabari yetkazilmadi.");
+    await loadUsers();
+  } catch (error) {
+    showError(error.message);
+  }
 }
 
 function showError(message) {
@@ -233,6 +398,8 @@ async function loadCurrentTab() {
   if (currentTab === "users") await loadUsers();
   if (currentTab === "ledger") await loadLedger();
   if (currentTab === "catalog") await loadCatalog();
+  if (currentTab === "sales") await loadSalesReport();
+  if (currentTab === "promos") await loadPromos();
 }
 
 async function refreshAll() {
@@ -256,6 +423,67 @@ document.querySelectorAll(".tab").forEach(button => {
 });
 
 document.getElementById("refresh").addEventListener("click", refreshAll);
+document.getElementById("catalogSearch").addEventListener("input", renderCatalogProducts);
+document.getElementById("saveGlobalMarkup").addEventListener("click", async () => {
+  const markup = Number(document.getElementById("globalMarkup").value);
+  if (!Number.isSafeInteger(markup) || markup < 0 || markup > 10000000) {
+    showError("Umumiy ustama 0–10 000 000 UZS oralig‘idagi butun son bo‘lsin.");
+    return;
+  }
+  try {
+    await api("/api/admin/catalog/settings", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ global_markup_uzs: markup }),
+    });
+    showError("");
+    await loadCatalog();
+  } catch (error) {
+    showError(error.message);
+  }
+});
+document.getElementById("syncCatalog").addEventListener("click", async event => {
+  const button = event.currentTarget;
+  button.disabled = true;
+  try {
+    const result = await api("/api/admin/catalog/sync", { method: "POST" });
+    document.getElementById("catalogSyncStatus").textContent =
+      `${result.products} ta paket yangilandi · ${new Date(result.synced_at).toLocaleString("uz-UZ")}`;
+    showError("");
+    await loadCatalog();
+  } catch (error) {
+    showError(error.message);
+  } finally {
+    button.disabled = false;
+  }
+});
+document.getElementById("refreshSales").addEventListener("click", () => {
+  loadSalesReport().catch(error => showError(error.message));
+});
+document.getElementById("promoForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const formElement = event.currentTarget;
+  const form = new FormData(formElement);
+  const rawExpiry = String(form.get("expires_at") || "");
+  try {
+    await api("/api/admin/promos", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        code: String(form.get("code") || "").trim().toUpperCase(),
+        discount_type: form.get("discount_type"),
+        discount_value: Number(form.get("discount_value")),
+        max_uses: form.get("max_uses") ? Number(form.get("max_uses")) : null,
+        expires_at: rawExpiry ? new Date(rawExpiry).toISOString() : null,
+      }),
+    });
+    formElement.reset();
+    showError("");
+    await loadPromos();
+  } catch (error) {
+    showError(error.message);
+  }
+});
 document.getElementById("logout").addEventListener("click", async () => {
   try {
     await api("/api/admin/logout", { method: "POST" });

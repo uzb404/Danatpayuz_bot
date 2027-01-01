@@ -1,4 +1,4 @@
-from sqlalchemy import create_engine, String, Integer, BigInteger, DateTime, Text, UniqueConstraint, inspect, text
+from sqlalchemy import create_engine, String, Integer, BigInteger, DateTime, Text, UniqueConstraint, inspect, text, Boolean
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 from datetime import datetime, timezone
 from app.config import settings
@@ -22,6 +22,7 @@ class Order(Base):
     status: Mapped[str] = mapped_column(String(32), default="created", index=True)
     payment_ref: Mapped[str | None] = mapped_column(String(160), nullable=True)
     supplier_ref: Mapped[str | None] = mapped_column(String(160), nullable=True)
+    supplier_cost_uzs: Mapped[int | None] = mapped_column(Integer, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
     note: Mapped[str | None] = mapped_column(Text, nullable=True)
     __table_args__ = (UniqueConstraint("payment_method", "payment_ref", name="uq_payment_ref"),)
@@ -61,6 +62,42 @@ class AdminLoginSession(Base):
     token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
     telegram_id: Mapped[int] = mapped_column(BigInteger, index=True)
     expires_at: Mapped[datetime] = mapped_column(DateTime, index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+class StoreConfig(Base):
+    __tablename__ = "store_config"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    global_markup_uzs: Mapped[int] = mapped_column(Integer, default=812)
+    catalog_last_synced_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    updated_by: Mapped[int | None] = mapped_column(BigInteger, nullable=True)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
+
+class GameMarkup(Base):
+    __tablename__ = "game_markups"
+    game_slug: Mapped[str] = mapped_column(String(80), primary_key=True)
+    markup_uzs: Mapped[int] = mapped_column(Integer, default=0)
+    updated_by: Mapped[int | None] = mapped_column(BigInteger, nullable=True)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
+
+class CatalogProductSetting(Base):
+    __tablename__ = "catalog_product_settings"
+    sku_id: Mapped[str] = mapped_column(String(80), primary_key=True)
+    enabled: Mapped[bool] = mapped_column(Boolean, default=True)
+    price_override_uzs: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    updated_by: Mapped[int | None] = mapped_column(BigInteger, nullable=True)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
+
+class PromoCode(Base):
+    __tablename__ = "promo_codes"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    code: Mapped[str] = mapped_column(String(32), unique=True, index=True)
+    discount_type: Mapped[str] = mapped_column(String(16))
+    discount_value: Mapped[int] = mapped_column(Integer)
+    max_uses: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    used_count: Mapped[int] = mapped_column(Integer, default=0)
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+    expires_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    created_by: Mapped[int] = mapped_column(BigInteger)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
 
 def wallet_balance(db, telegram_id: int) -> int:
@@ -170,9 +207,22 @@ def refund_order(
 
 def init_db():
     Base.metadata.create_all(engine)
+    order_columns = {column["name"] for column in inspect(engine).get_columns("orders")}
+    if "supplier_cost_uzs" not in order_columns:
+        with engine.begin() as connection:
+            connection.execute(text(
+                "ALTER TABLE orders ADD COLUMN supplier_cost_uzs INTEGER"
+            ))
     columns = {column["name"] for column in inspect(engine).get_columns("wallet_deposits")}
     if "reviewed_by_username" not in columns:
         with engine.begin() as connection:
             connection.execute(text(
                 "ALTER TABLE wallet_deposits ADD COLUMN reviewed_by_username VARCHAR(80)"
             ))
+    with SessionLocal() as db:
+        if db.get(StoreConfig, 1) is None:
+            db.add(StoreConfig(
+                id=1,
+                global_markup_uzs=max(0, int(settings.yupay_markup_uzs)),
+            ))
+            db.commit()
